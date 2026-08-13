@@ -1,0 +1,15 @@
+requests
+numpy
+flask
+transformers
+torch-2.14.0.dev20260724+cu132-cp313-cp313-win_amd64.whl
+torchaudio-2.11.0.dev20260724+cu132-cp313-cp313-win_amd64
+torchvision-0.29.0.dev20260724+cu132-cp313-cp313-win_amd64
+torchvision
+torchaudio
+datasets
+accelerate
+evaluate
+scikit-learn
+peft
+tensorboard

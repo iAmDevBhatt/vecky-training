@@ -1,0 +1,13 @@
+{
+  "continue": {
+    "models": [
+      {
+        "title": "Local Ollama",
+        "provider": "openai",
+        "model": "llama2",
+        "apiBase": "http://localhost:11434/v1",
+        "apiKey": "ollama"
+      }
+    ]
+  }
+}

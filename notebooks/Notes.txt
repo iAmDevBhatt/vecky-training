@@ -1,0 +1,55 @@
+# Jarvis Model Roadmap
+
+## Core Models (Retrainable)
+- Nanbeige/Nanbeige4.2-3B → Lightweight, retrainable locally. Best for personality, memory, and orchestration.
+- mlabonne/Daredevil-8B-abliterated → Mid-tier option, more reasoning power, still trainable on consumer GPUs.
+
+👉 These form the Jarvis Core. Fine-tune them with LoRA/QLoRA to embed homelab context, personality prompts, and vector DB memory.
+
+---
+
+## Sub-Models (Plug-in Experts)
+These are not retrained, just loaded for specific tasks when triggered by the core:
+
+- huihui-ai/Qwen3-14B-abliterated → General reasoning, larger than Daredevil but lighter than 30B.
+- mistralai/Mixtral-8x7B-v0.1 → Mixture-of-Experts; ideal for modular tasks like smart home automation, networking, or multi-domain reasoning.
+- Qwen/Qwen3-Coder-30B-A3B-Instruct → Heavy coding/automation engine. Activate for advanced dev support.
+- google/gemma-4-31B-it → Research-grade reasoning. Use for non-commercial exploration.
+- WizardLMTeam/WizardCoder-15B-V1.0 → Specialized for programming tasks (scripting, debugging, automation).
+- tiiuae/falcon-7b → Efficient generalist, good fallback reasoning or lightweight inference.
+- 01-ai/Yi-34B → Strong generalist powerhouse. Use for market analysis AI (Phase IV expansion).
+
+---
+
+## Roadmap by Jarvis Phases
+
+**Phase I – Awakening the Core**
+- Retrain Nanbeige4.2-3B or Daredevil-8B.
+- Add vector DB memory + Ollama/LM Studio integration.
+- Core handles personality + orchestration.
+
+**Phase II – Binding to the Network**
+- Mixtral-8x7B as the “network automation expert.”
+- Falcon-7B as lightweight reasoning fallback.
+- Core activates these modules when network tasks arise.
+
+**Phase III – Personality & Control**
+- Core (Nanbeige/Daredevil) runs scripted personality prompts.
+- WizardCoder-15B handles automation scripts and dev tasks.
+- Qwen3-14B joins for heavier reasoning when needed.
+
+**Phase IV – Expansion (Market Analysis AI)**
+- Yi-34B and Qwen3-Coder-30B for advanced reasoning and financial analysis.
+- Gemma-31B for research-oriented tasks (non-commercial).
+- These run in cloud/multi-GPU setups, triggered only when Jarvis needs them.
+
+---
+
+## Suggested Workflow
+1. Fine-tune Nanbeige/Daredevil locally with QLoRA.
+2. Build orchestration layer (Python/Node-RED/Home Assistant) that routes tasks:
+   - Core decides → “This is coding” → WizardCoder/Qwen3-Coder.
+   - Core decides → “This is networking” → Mixtral.
+   - Core decides → “This is market analysis” → Yi-34B.
+3. Deploy sub-models in containers (Docker + vLLM/Transformers).
+4. Use Nginx Proxy Manager to expose endpoints → Jarvis Core calls them dynamically.

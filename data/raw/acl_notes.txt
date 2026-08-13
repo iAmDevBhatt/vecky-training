@@ -1,0 +1,2 @@
+Q: How do I block WAN probes?
+A: Use ACL rule sequence 10 to deny nmap scans.
